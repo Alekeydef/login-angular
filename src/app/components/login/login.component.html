@@ -1,0 +1,48 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Iniciar Sesión</h2>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <input 
+        type="email" 
+        id="email" 
+        formControlName="email"
+        class="form-control"
+        [class.invalid]="email?.invalid && email?.touched"
+        placeholder="Email"
+      >
+      <div class="error-message" *ngIf="email?.invalid && email?.touched">
+        <span *ngIf="email?.errors?.['required']">El email es requerido</span>
+        <span *ngIf="email?.errors?.['email']">Email inválido</span>
+      </div>
+
+      <input 
+        type="password" 
+        id="password" 
+        formControlName="password"
+        class="form-control"
+        [class.invalid]="password?.invalid && password?.touched"
+        placeholder="Contraseña"
+      >
+      <div class="error-message" *ngIf="password?.invalid && password?.touched">
+        <span *ngIf="password?.errors?.['required']">La contraseña es requerida</span>
+        <span *ngIf="password?.errors?.['minlength']">Mínimo 6 caracteres</span>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn-login"
+        [disabled]="loginForm.invalid || isLoading"
+      >
+        <span *ngIf="!isLoading">Iniciar Sesión</span>
+        <span *ngIf="isLoading">Cargando...</span>
+      </button>
+    
+      <button type="button" class="btn-secondary" (click)="router.navigate(['/register'])">Registrar</button>
+    </form>
+  </div>
+</div>
